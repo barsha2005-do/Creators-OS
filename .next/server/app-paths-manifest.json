@@ -1,0 +1,8 @@
+{
+  "/page": "app/page.js",
+  "/team/page": "app/team/page.js",
+  "/notifications/page": "app/notifications/page.js",
+  "/settings/page": "app/settings/page.js",
+  "/analytics/page": "app/analytics/page.js",
+  "/ai-assistant/page": "app/ai-assistant/page.js"
+}

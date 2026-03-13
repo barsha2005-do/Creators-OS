@@ -1,8 +1,8 @@
-// File: /Users/rainyy13/Downloads/canvas-suite-ai-main/src/app/team/page.tsx
-import * as entry from '../../../../src/app/team/page.js'
+// File: C:\Users\mahesh\Creators-OS\Creators-OS\src\app\inbox\page.tsx
+import * as entry from '../../../../src/app/inbox/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
-type TEntry = typeof import('../../../../src/app/team/page.js')
+type TEntry = typeof import('../../../../src/app/inbox/page.js')
 
 // Check that the entry is a valid entry
 checkFields<Diff<{

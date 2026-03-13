@@ -1,4 +1,4 @@
-// File: /Users/rainyy13/Downloads/canvas-suite-ai-main/src/app/page.tsx
+// File: C:\Users\mahesh\Creators-OS\Creators-OS\src\app\page.tsx
 import * as entry from '../../../src/app/page.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 

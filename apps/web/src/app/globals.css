@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * Every color has a light and a dark value. The browser picks one from
+ * color-scheme, which follows the system unless the person chose a theme.
+ */
+/* Static, because charts pick their colors at run time, which Tailwind cannot see. */
+@theme static {
+  --color-ground: light-dark(#f4f7f7, #0b1615);
+  --color-surface: light-dark(#ffffff, #12201f);
+  --color-sunken: light-dark(#ebf1f0, #1a2b2a);
+  --color-ink: light-dark(#10211f, #e6efee);
+  --color-muted: light-dark(#546765, #96aaa8);
+  --color-line: light-dark(#dbe4e3, #263938);
+  /** Borders of inputs, which need more contrast than dividers. */
+  --color-edge: light-dark(#7f918f, #5d7472);
+  --color-primary: light-dark(#0b6e6b, #4cc4bb);
+  --color-primary-deep: light-dark(#095552, #73d6ce);
+  --color-primary-wash: light-dark(#e0f1ef, #143735);
+  --color-on-primary: light-dark(#ffffff, #06201e);
+  --color-accent: light-dark(#ad4e07, #f0a857);
+  --color-accent-wash: light-dark(#fdf0e1, #38290f);
+  --color-success: light-dark(#1a7443, #5cc98a);
+  --color-danger: light-dark(#b3261e, #f29289);
+  --color-danger-wash: light-dark(#fbeae8, #3d1d1a);
+  --color-warning: light-dark(#765000, #e5bd62);
+  --color-warning-wash: light-dark(#fbf0d3, #352a10);
+
+  /* Platforms in charts. Checked for color-blind readers in both themes. */
+  --color-chart-1: light-dark(#257de0, #338ced);
+  --color-chart-2: light-dark(#f47230, #e76624);
+  --color-chart-3: light-dark(#00b894, #00a888);
+  --color-chart-4: light-dark(#f2a600, #d28e05);
+  --color-chart-5: light-dark(#ee7fac, #e24d8b);
+  --color-chart-6: light-dark(#008a17, #0aac23);
+  --color-chart-7: light-dark(#6a4ce2, #9887ef);
+  --color-chart-8: light-dark(#ec4647, #eb6263);
+
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --shadow-card: 0 0 0 1px light-dark(rgb(16 33 31 / 0.07), rgb(255 255 255 / 0.06)), 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-lift:
+    0 0 0 1px light-dark(rgb(16 33 31 / 0.09), rgb(255 255 255 / 0.1)), 0 6px 16px -6px rgb(0 0 0 / 0.18);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+  :root[data-theme="light"] {
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-ground text-ink font-sans text-[0.9375rem] antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.2;
+  }
+  h2 {
+    font-size: clamp(1.0625rem, 2vw, 1.1875rem);
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+@utility input {
+  @apply bg-surface border-edge w-full rounded-lg border px-3 py-2 placeholder:text-muted;
+  &[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@utility card {
+  @apply bg-surface shadow-card min-w-0 rounded-xl p-5 sm:p-6;
+}
+
+/** A row or box inside a card. */
+@utility well {
+  @apply bg-sunken/60 rounded-lg p-3;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+/** Entrance for page sections. Set --i to stagger siblings. */
+@utility animate-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 400ms cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 50ms);
+  }
+}
